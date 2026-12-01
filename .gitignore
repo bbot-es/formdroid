@@ -1,0 +1,8 @@
+node_modules/
+platforms/
+plugins/
+*.apk
+*.tgz
+demo/node_modules/
+demo/platforms/
+demo/plugins/
