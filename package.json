@@ -1,0 +1,20 @@
+{
+  "name": "formdroid",
+  "version": "0.1.30",
+  "description": "Editor nativo Android sobre el teclado para formularios Cordova.",
+  "author": "Ricardo Benitez <rbenitez2012@gmail.com>",
+  "license": "Apache-2.0",
+  "repository": {
+    "type": "git",
+    "url": "git+https://gitlab.com/team-party/formdroid.git"
+  },
+  "homepage": "https://gitlab.com/team-party/formdroid",
+  "bugs": {
+    "url": "https://gitlab.com/team-party/formdroid/-/issues"
+  },
+  "cordova": {
+    "id": "es.bbot.formdroid",
+    "platforms": ["android"]
+  },
+  "keywords": ["cordova", "android", "forms", "keyboard", "editor", "formdroid"]
+}

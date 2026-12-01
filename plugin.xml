@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<plugin xmlns="http://apache.org/cordova/ns/plugins/1.0"
+        id="es.bbot.formdroid"
+        version="0.1.30">
+  <name>FormDroid</name>
+  <description>Franja nativa de edición para formularios Cordova Android.</description>
+  <js-module src="www/formdroid.js" name="FormDroid">
+    <clobbers target="FormDroid" />
+  </js-module>
+  <platform name="android">
+    <config-file target="res/xml/config.xml" parent="/*">
+      <feature name="FormDroid">
+        <param name="android-package" value="es.bbot.formdroid.FormDroid" />
+        <param name="onload" value="true" />
+      </feature>
+    </config-file>
+    <source-file src="src/android/FormDroid.java" target-dir="src/es/bbot/formdroid" />
+  </platform>
+</plugin>
