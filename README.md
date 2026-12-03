@@ -238,6 +238,23 @@ la pequeña marca visual de campo obligatorio.
 - Requiere Cordova y Android; no intenta sustituir el formulario en navegador,
   iOS ni escritorio.
 - Debe ejecutarse después de que el formulario exista en el DOM.
+
+## Comunidad y contribuciones
+
+FormDroid se publica como una utilidad independiente para la comunidad Cordova.
+No depende de BitBot ni de una aplicación concreta. Las aportaciones más valiosas
+son reproducciones pequeñas de problemas reales en Android, mejoras de
+accesibilidad y pruebas en versiones de dispositivo y teclado que aún no estén
+cubiertas.
+
+Antes de enviar código, consulta [CONTRIBUTING.md](CONTRIBUTING.md). Para un
+fallo, abre una incidencia con un formulario HTML mínimo, la versión de Cordova,
+la versión de Android, el teclado utilizado y el comportamiento esperado. No
+incluyas datos personales ni formularios de producción.
+
+## Licencia
+
+Apache-2.0. Consulta [LICENSE](LICENSE).
 - Solo entran en la navegación `input` de texto, teléfono, correo, número,
   contraseña y `textarea`.
 - `select`, radio, checkbox y botones mantienen su comportamiento HTML normal.
