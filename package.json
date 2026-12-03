@@ -6,11 +6,11 @@
   "license": "Apache-2.0",
   "repository": {
     "type": "git",
-    "url": "git+https://gitlab.com/team-party/formdroid.git"
+    "url": "git+https://github.com/bbot-es/formdroid.git"
   },
-  "homepage": "https://gitlab.com/team-party/formdroid",
+  "homepage": "https://github.com/bbot-es/formdroid#readme",
   "bugs": {
-    "url": "https://gitlab.com/team-party/formdroid/-/issues"
+    "url": "https://github.com/bbot-es/formdroid/issues"
   },
   "cordova": {
     "id": "es.bbot.formdroid",
