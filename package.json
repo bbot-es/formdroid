@@ -1,7 +1,7 @@
 {
   "name": "formdroid",
-  "version": "0.1.30",
-  "description": "Editor nativo Android sobre el teclado para formularios Cordova.",
+  "version": "0.1.31",
+  "description": "Cordova Android plugin for native WebView form editing above the keyboard.",
   "author": "Ricardo Benitez <rbenitez2012@gmail.com>",
   "license": "Apache-2.0",
   "repository": {
@@ -14,7 +14,24 @@
   },
   "cordova": {
     "id": "es.bbot.formdroid",
-    "platforms": ["android"]
+    "platforms": [
+      "android"
+    ]
   },
-  "keywords": ["cordova", "android", "forms", "keyboard", "editor", "formdroid"]
+  "keywords": [
+    "cordova",
+    "cordova-plugin",
+    "android",
+    "android-plugin",
+    "forms",
+    "form",
+    "webview",
+    "hybrid-app",
+    "mobile",
+    "keyboard",
+    "input",
+    "native-ui",
+    "editor",
+    "formdroid"
+  ]
 }
