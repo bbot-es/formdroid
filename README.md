@@ -169,3 +169,92 @@ FormDroid.onEvent(event => {
 ```
 
 Los inputs originales siguen lanzando sus eventos `input` y `change`, por lo que Vue, FormKit u otro renderizador pueden seguir controlando el estado del formulario.
+
+## Contrato entre la página y Android
+
+FormDroid tiene dos partes: el puente JavaScript lee y actualiza el formulario; la
+parte Android dibuja el editor nativo sobre el teclado. La página sigue siendo la
+propietaria del valor y de las reglas de negocio.
+
+1. El foco de un campo activa `FormDroid.show(field)`.
+2. Android envía cada cambio al input original como eventos `input` y `change`.
+3. La página valida el valor y FormDroid presenta el resultado en la tarjeta.
+4. Anterior, siguiente, Tab, Mayús+Tab e Intro cambian el foco entre campos con teclado.
+
+Por ese motivo, un formulario que ya funciona en el navegador sigue funcionando
+sin una segunda fuente de estado en Java. El diagrama completo está en
+[docs/architecture.md](docs/architecture.md).
+
+## API pública
+
+```js
+FormDroid.attach(root?, { theme? })
+FormDroid.detach()
+FormDroid.configure(theme)
+FormDroid.show(field)
+FormDroid.hide()
+FormDroid.state(field, { valid, message })
+FormDroid.onEvent(callback)
+FormDroid.validations.register(namespace, validators)
+FormDroid.validations.run(field)
+```
+
+`attach()` puede recibir `document`, un formulario o cualquier nodo que contenga
+formularios marcados. Llamarlo de nuevo desengancha los listeners anteriores.
+
+`state()` permite a una aplicación que valida fuera del evento `input` comunicar
+el resultado a la tarjeta:
+
+```js
+const field = document.querySelector('#email');
+FormDroid.state(field, {
+  valid: false,
+  message: 'Introduce un correo válido.'
+});
+```
+
+## Tema y diseño heredado
+
+Por defecto, FormDroid toma colores, bordes y tamaños del input, su etiqueta y el
+contenedor más cercano. También puede usar variables CSS en el formulario o en un
+contenedor con `data-formdroid-theme`:
+
+```css
+.mi-formulario {
+  --formdroid-background: #211a16;
+  --formdroid-field: #2e2420;
+  --formdroid-accent: #e7bd4d;
+  --formdroid-text: #ffffff;
+  --formdroid-muted: #c9c1b6;
+}
+```
+
+Los valores de `theme` pasados a `attach()` o `configure()` permiten fijar el
+mismo aspecto desde JavaScript. No se modifican los estilos del formulario salvo
+la pequeña marca visual de campo obligatorio.
+
+## Compatibilidad y límites
+
+- Requiere Cordova y Android; no intenta sustituir el formulario en navegador,
+  iOS ni escritorio.
+- Debe ejecutarse después de que el formulario exista en el DOM.
+- Solo entran en la navegación `input` de texto, teléfono, correo, número,
+  contraseña y `textarea`.
+- `select`, radio, checkbox y botones mantienen su comportamiento HTML normal.
+- Las validaciones remotas pueden devolver una `Promise`, pero la aplicación debe
+  decidir cómo gestiona su red, reintentos y seguridad.
+
+## Desarrollo y contribuciones
+
+El plugin tiene una demo Cordova en `demo/`. Para probar cambios Android, añádela
+a un proyecto Cordova y ejecuta el destino Android desde Android Studio o Cordova.
+
+```bash
+cordova plugin add ../formdroid
+cordova platform add android
+cordova run android
+```
+
+Para una contribución, abre primero una incidencia con el caso de uso y conserva
+el contrato principal: el DOM es la fuente de verdad; Android presenta y edita el
+campo activo. Consulta [CONTRIBUTING.md](CONTRIBUTING.md) para el flujo completo.
